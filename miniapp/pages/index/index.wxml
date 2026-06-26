@@ -1,30 +1,54 @@
-﻿<view class="container">
+<view class="container">
+  <view class="hero">
+    <view class="hero-kicker">Local compute · no upload</view>
+    <view class="hero-title">轻松配钞</view>
+    <view class="hero-copy">输入金额，勾选可用面额，马上得到每档纸币张数和剩余尾数。</view>
+    <view class="receipt-strip" aria-label="功能摘要">
+      <view class="receipt-cell">
+        <text class="receipt-main">单笔即时算</text>
+        <text class="receipt-sub">Quick run</text>
+      </view>
+      <view class="receipt-cell">
+        <text class="receipt-main">面额可勾选</text>
+        <text class="receipt-sub">Notes</text>
+      </view>
+      <view class="receipt-cell">
+        <text class="receipt-main">结果可复核</text>
+        <text class="receipt-sub">Receipt</text>
+      </view>
+    </view>
+  </view>
+
   <view class="card">
-    <view class="section-label">输入金额</view>
+    <view class="section-title">输入配钞条件</view>
+    <view class="section-label">应付金额</view>
     <input class="amount-input" type="digit" placeholder="输入数字金额" value="{{amountInput}}" bindinput="onAmountInput" />
 
     <view class="denom-row row space-between center">
       <view class="section-label no-margin">可用面额</view>
-      <button class="btn-tiny btn-tiny--right" bindtap="toggleAll">一键全选</button>
+      <button class="btn-tiny btn-tiny--right" bindtap="toggleAll">全选/清空</button>
     </view>
 
     <view class="denom-grid">
       <checkbox-group bindchange="onCheckboxChange">
         <label class="denom-item" wx:for="{{denominations}}" wx:key="denom">
           <checkbox value="{{item.denom}}" checked="{{item.checked}}" />
-          <text>{{item.label}}</text>
+          <view class="denom-copy">
+            <text class="denom-value">{{item.label}}</text>
+            <text class="denom-unit">纸币</text>
+          </view>
         </label>
       </checkbox-group>
     </view>
 
     <button class="btn-primary calc-btn {{isCalculating ? 'is-busy' : ''}}" bindtap="handleCalculate" loading="{{isCalculating}}" disabled="{{isCalculating}}">
-      {{isCalculating ? '计算中...' : '算一下'}}
+      {{isCalculating ? '计算中...' : '计算配钞'}}
     </button>
     <view wx:if="{{errorMsg}}" class="error">{{errorMsg}}</view>
   </view>
 
   <view class="card" wx:if="{{hasResult}}">
-    <view class="section-title">拆好的结果</view>
+    <view class="section-title">配钞结果</view>
 
     <view wx:if="{{parts.length}}" class="result-table">
       <view class="result-row header">

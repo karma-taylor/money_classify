@@ -4,10 +4,10 @@
     "pages/batch/batch"
   ],
   "window": {
-    "navigationBarTitleText": "薪酬配钞工具",
-    "navigationBarBackgroundColor": "#ffffff",
-    "navigationBarTextStyle": "black",
-    "backgroundColor": "#f1f8f6",
+    "navigationBarTitleText": "轻松配钞",
+    "navigationBarBackgroundColor": "#10120d",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#10120d",
     "backgroundTextStyle": "light"
   },
   "style": "v2",

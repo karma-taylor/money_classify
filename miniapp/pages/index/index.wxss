@@ -1,9 +1,10 @@
 .section-label {
   margin-top: 20rpx;
   margin-bottom: 10rpx;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: #0f766e;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #a69b82;
+  letter-spacing: 1rpx;
 }
 
 .no-margin {
@@ -11,11 +12,21 @@
 }
 
 .amount-input {
-  background: #f8fafc;
-  border: 1rpx solid #dbe3ef;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 92rpx;
+  background: rgba(13, 16, 11, 0.72);
+  border: 1rpx solid rgba(215, 196, 150, 0.14);
   border-radius: 16rpx;
-  padding: 18rpx;
-  font-size: 30rpx;
+  padding: 18rpx 20rpx;
+  color: #f2efe5;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.amount-input::placeholder {
+  color: #756d5c;
+  font-weight: 400;
 }
 
 .row {
@@ -33,27 +44,28 @@
 .denom-row {
   width: 100%;
   box-sizing: border-box;
+  margin-top: 24rpx;
 }
 
 .btn-tiny--right {
   margin-left: auto;
-  margin-right: -24rpx;
+  margin-right: -8rpx;
   flex-shrink: 0;
 }
 
 .btn-tiny {
   margin: 0;
-  padding: 8rpx 20rpx;
+  padding: 6rpx 18rpx;
   line-height: 1.8;
-  border-radius: 999rpx;
-  border: 1rpx dashed #94a3b8;
-  background: #fff;
-  color: #475569;
+  border-radius: 14rpx;
+  border: 1rpx solid rgba(215, 196, 150, 0.28);
+  background: rgba(255, 255, 255, 0.03);
+  color: #d9d1bd;
   font-size: 22rpx;
 }
 
 .denom-grid {
-  margin-top: 6rpx;
+  margin-top: 8rpx;
 }
 
 .denom-grid checkbox-group {
@@ -66,16 +78,38 @@
 .denom-item {
   display: flex;
   align-items: center;
-  gap: 8rpx;
-  background: #f8fafc;
-  border: 1rpx solid #dbe3ef;
+  gap: 10rpx;
+  min-height: 92rpx;
+  box-sizing: border-box;
+  background:
+    repeating-linear-gradient(0deg, rgba(215, 196, 150, 0.035) 0 5rpx, transparent 5rpx 10rpx),
+    rgba(13, 16, 11, 0.66);
+  border: 1rpx solid rgba(215, 196, 150, 0.14);
   border-radius: 14rpx;
-  padding: 12rpx;
+  padding: 14rpx;
+  color: #f2efe5;
+}
+
+.denom-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+}
+
+.denom-value {
+  color: #f2efe5;
   font-size: 26rpx;
+  font-weight: 700;
+}
+
+.denom-unit {
+  color: #a69b82;
+  font-size: 18rpx;
+  letter-spacing: 1rpx;
 }
 
 .calc-btn {
-  margin-top: 24rpx;
+  margin-top: 26rpx;
 }
 
 .calc-btn.is-busy {
@@ -83,16 +117,17 @@
 }
 
 .result-table {
-  border: 1rpx solid #e2e8f0;
+  border: 1rpx solid rgba(215, 196, 150, 0.14);
   border-radius: 14rpx;
   overflow: hidden;
 }
 
 .result-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  padding: 12rpx 16rpx;
-  border-bottom: 1rpx solid #edf2f7;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  padding: 14rpx 16rpx;
+  border-bottom: 1rpx solid rgba(215, 196, 150, 0.09);
+  color: #d9d1bd;
   font-size: 24rpx;
 }
 
@@ -101,26 +136,30 @@
 }
 
 .result-row.header {
-  background: #f0fdfa;
-  font-weight: 600;
-  color: #0f766e;
+  background: rgba(217, 179, 95, 0.08);
+  font-weight: 700;
+  color: #f0cf7a;
 }
 
 .subtotal {
   margin-top: 16rpx;
   display: flex;
   justify-content: space-between;
-  padding: 14rpx 16rpx;
+  padding: 16rpx;
   border-radius: 14rpx;
-  background: #f0fdfa;
-  color: #0f766e;
-  font-weight: 600;
+  background: rgba(123, 224, 147, 0.1);
+  color: #7be093;
+  font-weight: 700;
 }
 
 .jump {
   display: block;
-  margin: 20rpx 0;
+  margin: 22rpx 0;
+  padding: 22rpx;
   text-align: center;
-  color: #0d9488;
+  color: #10120d;
+  background: linear-gradient(180deg, #f0cf7a 0%, #d9b35f 100%);
+  border-radius: 18rpx;
   font-size: 26rpx;
+  font-weight: 700;
 }

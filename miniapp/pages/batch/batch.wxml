@@ -1,7 +1,13 @@
-﻿<view class="container">
+<view class="container">
+  <view class="hero">
+    <view class="hero-kicker">Batch Excel · fixed columns</view>
+    <view class="hero-title">批量配钞</view>
+    <view class="hero-copy">读取首个工作表，按 A 列姓名、B 列薪水重算面额张数，导出固定列顺序的复核表。</view>
+  </view>
+
   <view class="card">
     <view class="section-title">批量 Excel 处理</view>
-    <view class="helper">读取首个工作表，按 A=姓名、B=薪水重算五种面额（50000~1000）。</view>
+    <view class="helper">导入只读取 A/B 两列，所有张数都会按当前面额重新计算。</view>
 
     <view class="section-label">当前可用面额</view>
     <view class="denom-chips">
@@ -19,7 +25,13 @@
   </view>
 
   <view class="card" wx:if="{{rows.length}}">
-    <view class="section-title">预览（{{rows.length}} 人）</view>
+    <view class="preview-head">
+      <view>
+        <view class="section-title">预览清单</view>
+        <view class="helper">{{rows.length}} 人 · 横向滑动查看全部面额</view>
+      </view>
+      <view class="preview-badge">Ready</view>
+    </view>
     <scroll-view class="table-wrap" scroll-x="true">
       <view class="table table-header">
         <text>姓名</text><text>薪水</text><text>50000</text><text>25000</text><text>10000</text><text>5000</text><text>1000</text><text>余数</text>

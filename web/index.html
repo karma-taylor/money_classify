@@ -3,39 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1220" />
-    <title>薪酬纸币计算器 · Wealth Distribution Console</title>
+    <meta name="theme-color" content="#10120d" />
+    <title>轻松配钞 · 薪酬纸币计算器</title>
     <style>
       :root {
-        --bg-base: #0a1020;
-        --bg-grad-1: #0b1428;
-        --bg-grad-2: #0e1a32;
-        --surface: #111a2c;
-        --surface-2: #16213a;
-        --surface-3: #1c2a45;
-        --border: rgba(148, 163, 184, 0.12);
-        --border-strong: rgba(148, 163, 184, 0.22);
-        --grid-line: rgba(148, 163, 184, 0.08);
+        --bg-base: #10120d;
+        --bg-grad-1: #171a13;
+        --bg-grad-2: #0d100b;
+        --surface: #181c14;
+        --surface-2: #20261b;
+        --surface-3: #2a3124;
+        --border: rgba(215, 196, 150, 0.14);
+        --border-strong: rgba(215, 196, 150, 0.28);
+        --grid-line: rgba(215, 196, 150, 0.09);
 
-        --text: #e6ecf5;
-        --text-dim: #c5cee0;
-        --muted: #8593ad;
-        --muted-soft: #5d6b85;
+        --text: #f2efe5;
+        --text-dim: #d9d1bd;
+        --muted: #a69b82;
+        --muted-soft: #756d5c;
 
-        --blue: #3b82f6;
-        --blue-bright: #60a5fa;
-        --cyan: #22d3ee;
-        --indigo: #818cf8;
-        --violet: #a78bfa;
-        --teal: #2dd4bf;
+        --cash: #51b56d;
+        --cash-bright: #7be093;
+        --brass: #d9b35f;
+        --brass-bright: #f0cf7a;
+        --ink: #26351f;
+        --stamp: #d96d4a;
 
-        --series-1: #60a5fa;
-        --series-2: #38bdf8;
-        --series-3: #22d3ee;
-        --series-4: #818cf8;
-        --series-5: #a78bfa;
+        --series-1: #7be093;
+        --series-2: #d9b35f;
+        --series-3: #65c6a4;
+        --series-4: #a3b86c;
+        --series-5: #d96d4a;
 
-        --pos: #34d399;
+        --pos: #7be093;
         --warn: #fbbf24;
         --danger: #f87171;
 
@@ -49,7 +49,7 @@
           "Microsoft YaHei", sans-serif;
 
         --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02) inset,
-          0 12px 32px -16px rgba(0, 0, 0, 0.6);
+          0 18px 42px -24px rgba(0, 0, 0, 0.75);
       }
 
       *,
@@ -71,9 +71,10 @@
         line-height: 1.55;
         color: var(--text);
         background:
-          radial-gradient(1200px 600px at 8% -10%, rgba(59, 130, 246, 0.16), transparent 60%),
-          radial-gradient(900px 500px at 110% 10%, rgba(34, 211, 238, 0.1), transparent 55%),
-          linear-gradient(180deg, var(--bg-grad-1), var(--bg-base) 60%, var(--bg-grad-2));
+          linear-gradient(90deg, rgba(215, 196, 150, 0.035) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(215, 196, 150, 0.028) 1px, transparent 1px),
+          linear-gradient(180deg, var(--bg-grad-1), var(--bg-base) 54%, var(--bg-grad-2));
+        background-size: 32px 32px, 32px 32px, auto;
         background-attachment: fixed;
         font-variant-numeric: tabular-nums;
       }
@@ -88,7 +89,7 @@
         justify-content: space-between;
         gap: 1rem;
         padding: 0.75rem 1.25rem;
-        background: rgba(8, 13, 26, 0.72);
+        background: rgba(16, 18, 13, 0.78);
         backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border);
       }
@@ -100,26 +101,33 @@
       }
 
       .brand__mark {
-        width: 26px;
-        height: 26px;
-        border-radius: 7px;
+        width: 30px;
+        height: 22px;
+        border-radius: 4px;
         background:
-          conic-gradient(from 210deg, #60a5fa, #22d3ee, #818cf8, #60a5fa);
+          linear-gradient(135deg, rgba(123, 224, 147, 0.9), rgba(217, 179, 95, 0.9)),
+          repeating-linear-gradient(90deg, transparent 0 8px, rgba(16, 18, 13, 0.28) 8px 9px);
         position: relative;
-        box-shadow: 0 4px 14px -4px rgba(96, 165, 250, 0.6);
+        box-shadow: 0 8px 18px -10px rgba(123, 224, 147, 0.8);
       }
 
       .brand__mark::after {
-        content: "";
+        content: "¥";
         position: absolute;
-        inset: 5px;
-        border-radius: 4px;
-        background: var(--bg-base);
+        inset: 3px 6px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(16, 18, 13, 0.32);
+        border-radius: 3px;
+        color: rgba(16, 18, 13, 0.78);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
       }
 
       .brand__title {
-        font-weight: 600;
-        font-size: 13px;
+        font-weight: 700;
+        font-size: 14px;
         letter-spacing: 0.02em;
         color: var(--text);
       }
@@ -175,7 +183,7 @@
         height: 7px;
         border-radius: 50%;
         background: var(--pos);
-        box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.15);
+        box-shadow: 0 0 0 4px rgba(123, 224, 147, 0.14);
         animation: livePulse 2.4s ease-in-out infinite;
       }
 
@@ -188,22 +196,26 @@
       .wrap {
         max-width: 1240px;
         margin: 0 auto;
-        padding: 1.25rem clamp(0.85rem, 2.5vw, 1.5rem) 3rem;
+        padding: 1.5rem clamp(0.85rem, 2.5vw, 1.5rem) 3rem;
       }
 
       .page-title {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 1rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 1.5rem;
         margin: 0.25rem 0 1rem;
+        padding: 0.35rem 0 0.9rem;
+        border-bottom: 1px solid var(--border);
       }
 
       .page-title h1 {
-        font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+        font-size: clamp(2rem, 5vw, 4.8rem);
+        line-height: 0.95;
         margin: 0;
-        font-weight: 600;
-        letter-spacing: -0.01em;
+        font-weight: 800;
+        letter-spacing: 0;
+        color: var(--text);
       }
 
       .page-title .tag {
@@ -211,6 +223,64 @@
         font-size: 11px;
         color: var(--muted);
         letter-spacing: 0.08em;
+      }
+
+      .page-title__copy {
+        max-width: 620px;
+      }
+
+      .page-title__eyebrow {
+        margin: 0 0 0.45rem;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--brass-bright);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .page-title__lead {
+        max-width: 560px;
+        margin: 0.65rem 0 0;
+        color: var(--text-dim);
+        font-size: 14px;
+      }
+
+      .receipt-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(76px, 1fr));
+        gap: 1px;
+        min-width: min(420px, 38vw);
+        padding: 1px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--border);
+        overflow: hidden;
+      }
+
+      .receipt-strip span {
+        display: flex;
+        min-height: 70px;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0.65rem 0.75rem;
+        background:
+          repeating-linear-gradient(0deg, rgba(215, 196, 150, 0.04) 0 5px, transparent 5px 10px),
+          rgba(24, 28, 20, 0.96);
+      }
+
+      .receipt-strip b {
+        color: var(--text);
+        font-size: 15px;
+        line-height: 1.1;
+      }
+
+      .receipt-strip small {
+        margin-top: 0.25rem;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
       }
 
       /* —— 主网格 —— */
@@ -223,7 +293,7 @@
       .card {
         background: linear-gradient(180deg, var(--surface), var(--surface-2));
         border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
+        border-radius: var(--radius-md);
         box-shadow: var(--shadow-card);
         overflow: hidden;
       }
@@ -240,7 +310,7 @@
       .card__title {
         font-size: 12px;
         font-weight: 600;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--text-dim);
       }
@@ -273,7 +343,7 @@
         font-size: 15px;
         font-variant-numeric: tabular-nums;
         padding: 0.7rem 0.85rem;
-        background: rgba(8, 13, 26, 0.7);
+        background: rgba(13, 16, 11, 0.72);
         color: var(--text);
         border: 1px solid var(--border);
         border-radius: var(--radius-md);
@@ -293,9 +363,9 @@
       .input:focus,
       .select:focus {
         outline: none;
-        border-color: var(--blue);
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
-        background: rgba(11, 20, 40, 0.95);
+        border-color: var(--cash);
+        box-shadow: 0 0 0 3px rgba(123, 224, 147, 0.16);
+        background: rgba(16, 18, 13, 0.95);
       }
 
       .row-actions {
@@ -321,8 +391,8 @@
 
       .btn:hover:not(:disabled) {
         color: var(--text);
-        border-color: var(--blue-bright);
-        background: rgba(59, 130, 246, 0.08);
+        border-color: var(--brass);
+        background: rgba(217, 179, 95, 0.08);
       }
 
       .btn:disabled {
@@ -332,16 +402,16 @@
 
       .btn--primary {
         flex: 1;
-        background: linear-gradient(180deg, #3b82f6, #2563eb);
+        background: linear-gradient(180deg, var(--cash-bright), var(--cash));
         border-color: transparent;
-        color: #fff;
-        box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.65);
+        color: #10120d;
+        box-shadow: 0 10px 22px -12px rgba(123, 224, 147, 0.75);
       }
 
       .btn--primary:hover:not(:disabled) {
-        background: linear-gradient(180deg, #4690ff, #2c6ff0);
+        background: linear-gradient(180deg, #8ff0a5, #5fc878);
         border-color: transparent;
-        color: #fff;
+        color: #10120d;
       }
 
       .btn--icon {
@@ -370,7 +440,7 @@
         padding: 0.55rem 0.7rem;
         border: 1px solid var(--border);
         border-radius: var(--radius-sm);
-        background: rgba(8, 13, 26, 0.55);
+        background: rgba(13, 16, 11, 0.66);
         cursor: pointer;
         transition: border-color 0.15s ease, background 0.15s ease;
         position: relative;
@@ -383,14 +453,14 @@
       }
 
       .chip:has(input:checked) {
-        border-color: var(--blue);
+        border-color: var(--cash);
         background: linear-gradient(180deg,
-          rgba(59, 130, 246, 0.1),
-          rgba(59, 130, 246, 0.02));
+          rgba(123, 224, 147, 0.12),
+          rgba(123, 224, 147, 0.03));
       }
 
       .chip input {
-        accent-color: var(--blue-bright);
+        accent-color: var(--cash-bright);
         width: 14px;
         height: 14px;
         cursor: pointer;
@@ -437,8 +507,8 @@
         margin: 0.85rem 0 0;
         padding: 0.65rem 0.75rem;
         border-radius: var(--radius-sm);
-        background: rgba(59, 130, 246, 0.05);
-        border-left: 2px solid var(--blue);
+        background: rgba(217, 179, 95, 0.06);
+        border-left: 2px solid var(--brass);
         font-size: 11.5px;
         color: var(--muted);
         line-height: 1.55;
@@ -476,7 +546,7 @@
         padding: 0.85rem 1rem;
         border-bottom: 1px solid var(--border);
         background: linear-gradient(180deg,
-          rgba(59, 130, 246, 0.04),
+          rgba(217, 179, 95, 0.05),
           transparent);
       }
 
@@ -486,7 +556,7 @@
         gap: 4px;
         padding: 0.55rem 0.7rem;
         border-radius: var(--radius-sm);
-        background: rgba(8, 13, 26, 0.5);
+        background: rgba(13, 16, 11, 0.55);
         border: 1px solid var(--border);
       }
 
@@ -512,7 +582,7 @@
         color: var(--muted);
       }
 
-      .kpi--accent .kpi__v { color: var(--blue-bright); }
+      .kpi--accent .kpi__v { color: var(--brass-bright); }
       .kpi--warn .kpi__v { color: var(--warn); }
       .kpi--ok .kpi__v { color: var(--pos); }
 
@@ -539,7 +609,7 @@
 
       .donut__track {
         fill: none;
-        stroke: rgba(148, 163, 184, 0.1);
+        stroke: rgba(215, 196, 150, 0.12);
         stroke-width: 14;
       }
 
@@ -616,7 +686,7 @@
 
       .bar__track {
         height: 8px;
-        background: rgba(148, 163, 184, 0.08);
+        background: rgba(215, 196, 150, 0.11);
         border-radius: 999px;
         overflow: hidden;
         position: relative;
@@ -660,7 +730,7 @@
         align-items: center;
         padding: 0.85rem 1rem;
         border-bottom: 1px solid var(--border);
-        background: rgba(8, 13, 26, 0.4);
+        background: rgba(13, 16, 11, 0.46);
       }
 
       .toolbar .spacer { flex: 1; }
@@ -689,7 +759,7 @@
       .grid-table thead th {
         position: sticky;
         top: 0;
-        background: rgba(11, 20, 40, 0.95);
+        background: rgba(24, 28, 20, 0.98);
         padding: 0.55rem 0.85rem;
         text-align: right;
         font-weight: 500;
@@ -722,7 +792,7 @@
       }
 
       .grid-table tbody tr:hover td {
-        background: rgba(59, 130, 246, 0.05);
+        background: rgba(123, 224, 147, 0.06);
       }
 
       .grid-table .rem-warn {
@@ -736,6 +806,10 @@
       .batch-scroll {
         max-height: 380px;
         overflow: auto;
+      }
+
+      .batch-card {
+        margin-top: 1rem;
       }
 
       .batch-empty {
@@ -757,6 +831,14 @@
 
       /* —— 响应式 —— */
       @media (max-width: 920px) {
+        .page-title {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+        .receipt-strip {
+          width: 100%;
+          min-width: 0;
+        }
         .grid {
           grid-template-columns: 1fr;
         }
@@ -773,11 +855,56 @@
       }
 
       @media (max-width: 640px) {
+        .wrap {
+          padding-inline: 0.75rem;
+        }
+        .page-title h1 {
+          font-size: clamp(2.35rem, 15vw, 3.6rem);
+        }
+        .receipt-strip {
+          grid-template-columns: 1fr;
+        }
+        .receipt-strip span {
+          min-height: 54px;
+        }
         .topbar__meta {
           display: none;
         }
+        .row-actions {
+          flex-direction: column;
+        }
+        .toolbar {
+          align-items: stretch;
+        }
+        .toolbar .btn,
+        .toolbar .btn--primary {
+          flex: 1 1 140px;
+        }
+        .toolbar .spacer {
+          display: none;
+        }
+        .denom-grid {
+          grid-template-columns: 1fr;
+        }
         .kpi-row {
           grid-template-columns: 1fr;
+        }
+        .bar {
+          grid-template-columns: 76px minmax(0, 1fr);
+          row-gap: 0.25rem;
+        }
+        .bar__value,
+        .bar__count {
+          text-align: left;
+        }
+        .bar__value {
+          grid-column: 1;
+        }
+        .bar__count {
+          grid-column: 2;
+        }
+        .grid-table {
+          min-width: 720px;
         }
       }
     </style>
@@ -787,7 +914,7 @@
       <div class="brand">
         <div class="brand__mark" aria-hidden="true"></div>
         <div>
-          <div class="brand__title">薪酬纸币计算器</div>
+          <div class="brand__title">轻松配钞</div>
           <div class="brand__sub">Cash Distribution Console</div>
         </div>
       </div>
@@ -806,36 +933,45 @@
 
     <div class="wrap">
       <div class="page-title">
-        <h1>配钞策略 · 分配可视化</h1>
-        <span class="tag">v1.1 · TABULAR</span>
+        <div class="page-title__copy">
+          <p class="page-title__eyebrow">Local compute · Excel ready</p>
+          <h1>轻松配钞</h1>
+          <p class="page-title__lead">输入薪酬金额，勾选可用面额，立即得到每档纸币张数、覆盖比例与余数；批量名单可直接导入并导出 Excel。</p>
+        </div>
+        <div class="receipt-strip" aria-label="功能摘要">
+          <span><b>单笔即时算</b><small>Enter to run</small></span>
+          <span><b>多人批量算</b><small>Excel import</small></span>
+          <span><b>结果可复核</b><small>Fixed columns</small></span>
+        </div>
       </div>
 
       <div class="grid">
         <!-- 左：策略输入 -->
         <section class="card" aria-label="策略输入">
           <div class="card__head">
-            <div class="card__title">Strategy Input</div>
+            <div class="card__title">输入配钞条件</div>
             <div class="card__hint">本地计算 · 不上传</div>
           </div>
           <div class="card__body">
-            <label class="label" for="amount">应付金额 / Payable Amount</label>
+            <label class="label" for="amount">应付金额</label>
             <input
               id="amount"
               class="input"
-              type="number"
+              type="text"
               inputmode="numeric"
+              autocomplete="off"
               min="0"
               step="1"
               placeholder="如：137,500"
               autofocus
             />
             <div class="row-actions">
-              <button type="button" class="btn btn--primary" id="calc">运行配钞策略</button>
-              <button type="button" class="btn btn--icon" id="toggle-all" title="切换全选/清空">⇋ ALL</button>
+              <button type="button" class="btn btn--primary" id="calc">计算配钞</button>
+              <button type="button" class="btn btn--icon" id="toggle-all" title="切换全选/清空">全选/清空</button>
             </div>
 
             <div class="denom-head">
-              <span class="label" style="margin: 0">可用面额 / Available Notes</span>
+              <span class="label" style="margin: 0">可用面额</span>
               <span class="card__hint" id="denoms-status">5 / 5 active</span>
             </div>
             <div class="denom-grid" id="denom-grid">
@@ -890,23 +1026,23 @@
         <!-- 右：可视化输出 -->
         <section class="card" aria-label="分配可视化">
           <div class="card__head">
-            <div class="card__title">Distribution Output</div>
+            <div class="card__title">配钞结果</div>
             <div class="card__hint" id="output-stamp">awaiting input</div>
           </div>
 
           <div class="kpi-row">
             <div class="kpi kpi--accent">
-              <span class="kpi__k">Target</span>
+              <span class="kpi__k">目标金额</span>
               <span class="kpi__v" id="kpi-target">—</span>
               <span class="kpi__delta" id="kpi-target-sub">payable amount</span>
             </div>
             <div class="kpi kpi--ok">
-              <span class="kpi__k">Allocated</span>
+              <span class="kpi__k">已覆盖</span>
               <span class="kpi__v" id="kpi-paper">—</span>
               <span class="kpi__delta" id="kpi-paper-sub">cash assembled</span>
             </div>
             <div class="kpi kpi--warn">
-              <span class="kpi__k">Remainder</span>
+              <span class="kpi__k">余数</span>
               <span class="kpi__v" id="kpi-rem">—</span>
               <span class="kpi__delta" id="kpi-rem-sub">uncovered residual</span>
             </div>
@@ -935,7 +1071,7 @@
       </div>
 
       <!-- 批量 Excel -->
-      <section class="card" aria-label="批量Excel" style="margin-top:1rem">
+      <section class="card batch-card" aria-label="批量Excel">
         <div class="card__head">
           <div class="card__title">Batch Excel · 多人配钞</div>
           <div class="card__hint">A=姓名 · B=薪水 · C~G=张数（导入仅读 A、B）</div>
@@ -980,11 +1116,11 @@
         const DEFAULT_DENOMS = [50000, 25000, 10000, 5000, 1000];
         const DENOM_ORDER = [50000, 25000, 10000, 5000, 1000];
         const SERIES_COLORS = {
-          50000: getCssVar("--series-1") || "#60a5fa",
-          25000: getCssVar("--series-2") || "#38bdf8",
-          10000: getCssVar("--series-3") || "#22d3ee",
-          5000: getCssVar("--series-4") || "#818cf8",
-          1000: getCssVar("--series-5") || "#a78bfa",
+          50000: getCssVar("--series-1") || "#7be093",
+          25000: getCssVar("--series-2") || "#d9b35f",
+          10000: getCssVar("--series-3") || "#65c6a4",
+          5000: getCssVar("--series-4") || "#a3b86c",
+          1000: getCssVar("--series-5") || "#d96d4a",
         };
         const EXPORT_HEADERS = [
           "姓名",
@@ -1146,7 +1282,7 @@
             seg.setAttribute("cy", "60");
             seg.setAttribute("r", String(r));
             seg.setAttribute("class", "donut__seg");
-            seg.setAttribute("stroke", SERIES_COLORS[p.denom] || "#60a5fa");
+            seg.setAttribute("stroke", SERIES_COLORS[p.denom] || "#7be093");
             seg.setAttribute("stroke-dasharray", "0 " + C);
             seg.setAttribute("stroke-dashoffset", String(-offset));
             donut.appendChild(seg);
@@ -1167,7 +1303,7 @@
           parts.forEach((p) => {
             const value = p.denom * p.count;
             const pct = Math.max(2, Math.round((value / maxValue) * 100));
-            const color = SERIES_COLORS[p.denom] || "#60a5fa";
+            const color = SERIES_COLORS[p.denom] || "#7be093";
 
             const row = document.createElement("div");
             row.className = "bar";
@@ -1211,7 +1347,7 @@
         function render() {
           clearError();
           const raw = amountEl.value.trim();
-          const amount = raw === "" ? NaN : Number(raw);
+          const amount = parseSalary(raw);
 
           if (!Number.isFinite(amount) || raw === "") {
             showError("请输入有效金额 / Enter a valid amount.");

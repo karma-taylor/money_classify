@@ -3,41 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10120d" />
+    <meta name="theme-color" content="#f0f7f4" />
     <title>轻松配钞 · 薪酬纸币计算器</title>
     <style>
       :root {
-        --bg-base: #10120d;
-        --bg-grad-1: #171a13;
-        --bg-grad-2: #0d100b;
-        --surface: #181c14;
-        --surface-2: #20261b;
-        --surface-3: #2a3124;
-        --border: rgba(215, 196, 150, 0.14);
-        --border-strong: rgba(215, 196, 150, 0.28);
-        --grid-line: rgba(215, 196, 150, 0.09);
+        --bg-base: #f0f7f4;
+        --bg-grad-1: #e7f4ee;
+        --bg-grad-2: #f6faf8;
+        --surface: #ffffff;
+        --surface-2: #f8fcfa;
+        --surface-3: #edf6f2;
+        --border: rgba(13, 74, 62, 0.13);
+        --border-strong: rgba(13, 74, 62, 0.25);
+        --grid-line: rgba(13, 74, 62, 0.08);
 
-        --text: #f2efe5;
-        --text-dim: #d9d1bd;
-        --muted: #a69b82;
-        --muted-soft: #756d5c;
+        --text: #102a24;
+        --text-dim: #2b4c44;
+        --muted: #56736b;
+        --muted-soft: #7f9a92;
 
-        --cash: #51b56d;
-        --cash-bright: #7be093;
-        --brass: #d9b35f;
-        --brass-bright: #f0cf7a;
-        --ink: #26351f;
-        --stamp: #d96d4a;
+        --cash: #0d7a6c;
+        --cash-bright: #149987;
+        --brass: #c27803;
+        --brass-bright: #b45309;
+        --ink: #0f3d34;
+        --stamp: #d9534f;
 
-        --series-1: #7be093;
-        --series-2: #d9b35f;
-        --series-3: #65c6a4;
-        --series-4: #a3b86c;
-        --series-5: #d96d4a;
+        --series-1: #0d9488;
+        --series-2: #d97706;
+        --series-3: #2563eb;
+        --series-4: #7c3aed;
+        --series-5: #e11d48;
 
-        --pos: #7be093;
-        --warn: #fbbf24;
-        --danger: #f87171;
+        --pos: #059669;
+        --warn: #d97706;
+        --danger: #dc2626;
 
         --radius-lg: 14px;
         --radius-md: 10px;
@@ -48,8 +48,8 @@
         --sans: ui-sans-serif, "Inter", system-ui, "Segoe UI", "PingFang SC",
           "Microsoft YaHei", sans-serif;
 
-        --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02) inset,
-          0 18px 42px -24px rgba(0, 0, 0, 0.75);
+        --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset,
+          0 16px 36px -22px rgba(16, 42, 36, 0.16);
       }
 
       *,
@@ -71,8 +71,8 @@
         line-height: 1.55;
         color: var(--text);
         background:
-          linear-gradient(90deg, rgba(215, 196, 150, 0.035) 1px, transparent 1px),
-          linear-gradient(180deg, rgba(215, 196, 150, 0.028) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(13, 122, 108, 0.045) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(13, 122, 108, 0.04) 1px, transparent 1px),
           linear-gradient(180deg, var(--bg-grad-1), var(--bg-base) 54%, var(--bg-grad-2));
         background-size: 32px 32px, 32px 32px, auto;
         background-attachment: fixed;
@@ -89,7 +89,7 @@
         justify-content: space-between;
         gap: 1rem;
         padding: 0.75rem 1.25rem;
-        background: rgba(16, 18, 13, 0.78);
+        background: rgba(255, 255, 255, 0.86);
         backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border);
       }
@@ -264,8 +264,8 @@
         justify-content: center;
         padding: 0.65rem 0.75rem;
         background:
-          repeating-linear-gradient(0deg, rgba(215, 196, 150, 0.04) 0 5px, transparent 5px 10px),
-          rgba(24, 28, 20, 0.96);
+          repeating-linear-gradient(0deg, rgba(13, 122, 108, 0.035) 0 5px, transparent 5px 10px),
+          rgba(255, 255, 255, 0.96);
       }
 
       .receipt-strip b {
@@ -364,8 +364,8 @@
       .select:focus {
         outline: none;
         border-color: var(--cash);
-        box-shadow: 0 0 0 3px rgba(123, 224, 147, 0.16);
-        background: rgba(16, 18, 13, 0.95);
+        box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+        background: #ffffff;
       }
 
       .row-actions {
@@ -404,14 +404,14 @@
         flex: 1;
         background: linear-gradient(180deg, var(--cash-bright), var(--cash));
         border-color: transparent;
-        color: #10120d;
-        box-shadow: 0 10px 22px -12px rgba(123, 224, 147, 0.75);
+        color: #ffffff;
+        box-shadow: 0 10px 22px -12px rgba(13, 122, 108, 0.65);
       }
 
       .btn--primary:hover:not(:disabled) {
-        background: linear-gradient(180deg, #8ff0a5, #5fc878);
+        background: linear-gradient(180deg, #16a895, #0a685c);
         border-color: transparent;
-        color: #10120d;
+        color: #ffffff;
       }
 
       .btn--icon {
@@ -554,9 +554,9 @@
         display: flex;
         flex-direction: column;
         gap: 4px;
-        padding: 0.55rem 0.7rem;
+        padding: 0.65rem 0.85rem;
         border-radius: var(--radius-sm);
-        background: rgba(13, 16, 11, 0.55);
+        background: #f3faf7;
         border: 1px solid var(--border);
       }
 
@@ -609,7 +609,7 @@
 
       .donut__track {
         fill: none;
-        stroke: rgba(215, 196, 150, 0.12);
+        stroke: rgba(13, 122, 108, 0.12);
         stroke-width: 14;
       }
 
@@ -686,7 +686,7 @@
 
       .bar__track {
         height: 8px;
-        background: rgba(215, 196, 150, 0.11);
+        background: rgba(13, 122, 108, 0.11);
         border-radius: 999px;
         overflow: hidden;
         position: relative;
@@ -730,7 +730,7 @@
         align-items: center;
         padding: 0.85rem 1rem;
         border-bottom: 1px solid var(--border);
-        background: rgba(13, 16, 11, 0.46);
+        background: #f3faf7;
       }
 
       .toolbar .spacer { flex: 1; }
@@ -759,7 +759,7 @@
       .grid-table thead th {
         position: sticky;
         top: 0;
-        background: rgba(24, 28, 20, 0.98);
+        background: rgba(240, 247, 244, 0.98);
         padding: 0.55rem 0.85rem;
         text-align: right;
         font-weight: 500;
@@ -1608,6 +1608,10 @@
         });
 
         updateDenomsStatus();
+        if (!amountEl.value) {
+          amountEl.value = "137500";
+          render();
+        }
       })();
     </script>
   </body>
